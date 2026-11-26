@@ -1,0 +1,246 @@
+﻿<Window x:Class="LysrorLabelPrinter.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lysrör – Etikettutskrift"
+        Width="440"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6F8"
+        FontFamily="Segoe UI"
+        FontSize="14">
+
+    <Window.Resources>
+
+        <!-- Custom print button style -->
+        <Style x:Key="PrintButtonStyle"
+               TargetType="Button">
+
+            <Setter Property="Background" Value="#245E83"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="15"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="ButtonBorder"
+                                CornerRadius="4">
+
+                            <Border.Background>
+                                <SolidColorBrush Color="#245E83"/>
+                            </Border.Background>
+
+                            <VisualStateManager.VisualStateGroups>
+
+                                <VisualStateGroup x:Name="CommonStates">
+
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition
+                                            GeneratedDuration="0:0:0.15"/>
+                                    </VisualStateGroup.Transitions>
+
+                                    <!-- Normal -->
+                                    <VisualState x:Name="Normal"/>
+
+                                    <!-- Hover -->
+                                    <VisualState x:Name="MouseOver">
+                                        <Storyboard>
+                                            <ColorAnimation
+                                                Storyboard.TargetName="ButtonBorder"
+                                                Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                To="#1D4D6D"
+                                                Duration="0:0:0"/>
+                                        </Storyboard>
+                                    </VisualState>
+
+                                    <!-- Pressed -->
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard>
+                                            <ColorAnimation
+                                                Storyboard.TargetName="ButtonBorder"
+                                                Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                To="#153A52"
+                                                Duration="0:0:0"/>
+                                        </Storyboard>
+                                    </VisualState>
+
+                                    <!-- Disabled -->
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard>
+                                            <ColorAnimation
+                                                Storyboard.TargetName="ButtonBorder"
+                                                Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                To="#9AA5AD"
+                                                Duration="0:0:0"/>
+                                        </Storyboard>
+                                    </VisualState>
+
+                                </VisualStateGroup>
+
+                            </VisualStateManager.VisualStateGroups>
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                RecognizesAccessKey="True"/>
+
+                        </Border>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+            </Setter>
+
+        </Style>
+
+    </Window.Resources>
+
+    <Border Margin="20"
+            Padding="22"
+            Background="White"
+            CornerRadius="10"
+            BorderBrush="#DDE2E7"
+            BorderThickness="1">
+
+        <StackPanel>
+
+            <!-- Application title -->
+            <TextBlock Text="Lysrör – Etikettutskrift"
+                       FontSize="23"
+                       FontWeight="SemiBold"
+                       Foreground="#233D52"
+                       Margin="0,0,0,15"/>
+
+            <Separator Margin="0,0,0,15"/>
+
+            <!-- Lysis type -->
+            <TextBlock Text="Typ av lysrör"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,5"/>
+
+            <ComboBox x:Name="LysisTypeComboBox"
+                      Height="34"
+                      SelectedIndex="0"
+                      VerticalContentAlignment="Center"
+                      Cursor="Hand"
+                      ForceCursor="True">
+
+                <ComboBox.ItemContainerStyle>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Cursor" Value="Hand"/>
+                    </Style>
+                </ComboBox.ItemContainerStyle>
+
+                <ComboBoxItem Content="Salmonella"/>
+                <ComboBoxItem Content="Listeria"/>
+
+            </ComboBox>
+
+            <!-- Buffer -->
+            <TextBlock Text="Buffert (B) – Lotnummer"
+                       Margin="0,15,0,5"/>
+
+            <TextBox x:Name="BufferTextBox"
+                     Height="34"
+                     Padding="6"
+                     VerticalContentAlignment="Center"/>
+
+            <!-- Proteinase -->
+            <StackPanel x:Name="ProteinasePanel">
+
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+
+                        <Setter Property="Visibility"
+                                Value="Collapsed"/>
+
+                        <Style.Triggers>
+
+                            <DataTrigger
+                                Binding="{Binding SelectedIndex,
+                                ElementName=LysisTypeComboBox}"
+                                Value="1">
+
+                                <Setter Property="Visibility"
+                                        Value="Visible"/>
+
+                            </DataTrigger>
+
+                        </Style.Triggers>
+
+                    </Style>
+                </StackPanel.Style>
+
+                <TextBlock Text="Proteinas (P) – Lotnummer"
+                           Margin="0,15,0,5"/>
+
+                <TextBox x:Name="ProteinaseTextBox"
+                         Height="34"
+                         Padding="6"
+                         VerticalContentAlignment="Center"/>
+
+            </StackPanel>
+
+            <!-- Lysozyme -->
+            <TextBlock Text="Lysozym (L) – Lotnummer"
+                       Margin="0,15,0,5"/>
+
+            <TextBox x:Name="LysozymeTextBox"
+                     Height="34"
+                     Padding="6"
+                     VerticalContentAlignment="Center"/>
+
+            <!-- Production date -->
+            <TextBlock Text="Tillverkningsdatum (TVD)"
+                       Margin="0,15,0,5"/>
+
+            <DatePicker x:Name="ProductionDatePicker"
+                        Height="34"
+                        Cursor="Hand"
+                        SelectedDateFormat="Short"
+                        VerticalContentAlignment="Center"/>
+
+            <!-- PUID -->
+            <TextBlock Text="PUID"
+                       Margin="0,15,0,5"/>
+
+            <TextBox x:Name="PuidTextBox"
+                     Height="34"
+                     Padding="6"
+                     VerticalContentAlignment="Center"/>
+
+            <Separator Margin="0,20,0,15"/>
+
+            <!-- Number of copies -->
+            <TextBlock Text="Antal etiketter"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,5"/>
+
+            <TextBox x:Name="CopiesTextBox"
+                     Text="1"
+                     Height="34"
+                     Padding="6"
+                     VerticalContentAlignment="Center"/>
+
+            <!-- Print button -->
+            <Button x:Name="PrintButton"
+                    Content="Skriv ut etiketter"
+                    Height="44"
+                    Margin="0,20,0,0"
+                    Style="{StaticResource PrintButtonStyle}"/>
+
+            <TextBlock Text="TSC • 50 × 20 mm"
+                       HorizontalAlignment="Center"
+                       Foreground="Gray"
+                       FontSize="11"
+                       Margin="0,10,0,0"/>
+
+        </StackPanel>
+
+    </Border>
+
+</Window>

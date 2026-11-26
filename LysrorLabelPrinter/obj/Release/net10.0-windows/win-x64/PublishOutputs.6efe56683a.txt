@@ -1,0 +1,7 @@
+C:\Users\mghia\OneDrive\Desktop\LysrorLabelPrinter-EXE\LysrorLabelPrinter.pdb
+C:\Users\mghia\OneDrive\Desktop\LysrorLabelPrinter-EXE\D3DCompiler_47_cor3.dll
+C:\Users\mghia\OneDrive\Desktop\LysrorLabelPrinter-EXE\PenImc_cor3.dll
+C:\Users\mghia\OneDrive\Desktop\LysrorLabelPrinter-EXE\PresentationNative_cor3.dll
+C:\Users\mghia\OneDrive\Desktop\LysrorLabelPrinter-EXE\vcruntime140_cor3.dll
+C:\Users\mghia\OneDrive\Desktop\LysrorLabelPrinter-EXE\wpfgfx_cor3.dll
+C:\Users\mghia\OneDrive\Desktop\LysrorLabelPrinter-EXE\LysrorLabelPrinter.exe
